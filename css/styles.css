@@ -11,12 +11,12 @@
 
   --work-bg: #ffffff;
   --work-text: #1b1b18;
-  --weekend-bg: #efece4;
-  --weekend-text: #7c766a;
-  --holiday-bg: #fbe9e6;
+  --weekend-bg: #e9e5da;
+  --weekend-text: #5d594f;
+  --holiday-bg: #f8d8d1;
   --holiday-text: #a5271a;
-  --pre-bg: #fbf0da;
-  --pre-text: #94560a;
+  --pre-bg: #f6e2b0;
+  --pre-text: #8a4e06;
 
   --accent: #c0392b;
   --accent-soft: #fbe9e6;
@@ -42,11 +42,11 @@
 
     --work-bg: #26241f;
     --work-text: #f0ede6;
-    --weekend-bg: #2c2a24;
-    --weekend-text: #9a9484;
-    --holiday-bg: #3a2320;
+    --weekend-bg: #322f28;
+    --weekend-text: #b5ae9e;
+    --holiday-bg: #472a24;
     --holiday-text: #f0a99f;
-    --pre-bg: #33291a;
+    --pre-bg: #3b3120;
     --pre-text: #e0a94e;
 
     --accent: #e06b5d;

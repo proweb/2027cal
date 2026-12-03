@@ -63,6 +63,9 @@ const TYPE_LABEL = {
   p: 'предпраздничный день (рабочий, сокращён на 1 час)',
 };
 
+// Maps a day-type code to its CSS class suffix (cal__cell--<name>).
+const TYPE_CLASS = { w: 'work', e: 'weekend', h: 'holiday', p: 'pre' };
+
 // Monday = 0 … Sunday = 6.
 function dow(year, monthIdx, day) {
   return (new Date(year, monthIdx, day).getDay() + 6) % 7;
@@ -93,7 +96,7 @@ function buildMonthGrid(month, monthIdx) {
 
     const cell = document.createElement('button');
     cell.type = 'button';
-    cell.className = `cal__cell cal__cell--${type}`;
+    cell.className = `cal__cell cal__cell--${TYPE_CLASS[type]}`;
     cell.dataset.date = key;
     if (isToday) cell.classList.add('cal__cell--today');
 
