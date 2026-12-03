@@ -196,11 +196,7 @@ function initDayDetail() {
     const p2 = document.createElement('p');
     p2.className = 'day-detail__type';
     p2.textContent = special ? special.name : TYPE_LABEL[type];
-    const p3 = document.createElement('p');
-    p3.className = 'day-detail__note';
-    p3.textContent = special ? '' : TYPE_LABEL[type];
     panel.append(p1, p2);
-    if (p3.textContent) panel.appendChild(p3);
     panel.hidden = false;
   });
 }

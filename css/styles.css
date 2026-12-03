@@ -326,11 +326,6 @@ body {
   color: var(--text);
   font-weight: 600;
 }
-.day-detail__note {
-  margin: .15rem 0 0;
-  font-size: .875rem;
-  color: var(--text-2);
-}
 
 /* ---------- Blocks (rest / holidays / transfers) ---------- */
 .block { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
