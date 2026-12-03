@@ -1,0 +1,12 @@
+{
+  "site_dir": ".",
+  "files": [
+    "README.md",
+    "css/styles.css",
+    "favicon.svg",
+    "index.html",
+    "js/calendar.js"
+  ],
+  "tool": "github-pages-publish",
+  "published_at": "2026-12-03T13:25:25+00:00"
+}
