@@ -208,3 +208,13 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCalendar();
   initDayDetail();
 });
+
+// PWA: register the service worker. The relative path resolves against the
+// document URL, so it works at / (localhost) and /2027cal/ (GitHub Pages).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch((err) => {
+      console.warn('Service worker registration failed:', err);
+    });
+  });
+}

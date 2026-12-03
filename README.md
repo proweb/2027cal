@@ -16,10 +16,30 @@
 ## Структура
 
 ```
-index.html      разметка и текстовый контент
-css/styles.css  стили (design tokens, mobile-first, тёмная тема)
-js/calendar.js  данные календаря и отрисовка сетки
+index.html             разметка и текстовый контент
+manifest.webmanifest   манифест PWA (имя, иконки, цвета, standalone)
+sw.js                  service worker: precache + network-first (офлайн — из кэша)
+css/styles.css         стили (design tokens, mobile-first, тёмная тема)
+js/calendar.js         данные календаря, отрисовка сетки, регистрация SW
+img/                   PWA-иконки (192, 512, maskable 512, apple-touch 180)
 ```
+
+## PWA
+
+Сайт устанавливается как Progressive Web App и работает офлайн:
+
+- `manifest.webmanifest` — имя, иконки (any + maskable), `display: standalone`,
+  цвета темы. Относительные `start_url`/`scope` работают и на localhost,
+  и на GitHub Pages в подкаталоге `/2027cal/`.
+- `sw.js` — service worker по образцу
+  [codepo8/github-page-pwa](https://github.com/codepo8/github-page-pwa/):
+  при установке кэширует все ассеты приложения, далее отвечает network-first,
+  обновляя кэш; при недоступности сети — из кэша. Офлайн-навигация отдаёт
+  закэшированный `index.html`.
+- Регистрация — в конце `js/calendar.js` (относительный путь `sw.js`).
+
+Проверка офлайн-режима: после загрузки страницы в DevTools → Network выбрать
+«Offline» и обновить — календарь продолжает открываться.
 
 ## Локальный запуск
 
