@@ -1,23 +1,27 @@
 // Production calendar 2027 — data and rendering.
 // Source: КонсультантПлюс, производственный календарь на 2027 год;
 // Постановление Правительства РФ от 17.09.2026 № 1187.
-// Day types: w = working, e = weekend off, h = non-working holiday, p = pre-holiday (shortened workday).
+// Day types: w = working, e = weekend off (including transferred days),
+// h = statutory non-working holiday per Article 112 of the Labour Code (14 dates),
+// p = pre-holiday (shortened workday).
+// Note: Saturday 20 February is a working day; its off day is transferred
+// to Monday 22 February by Government Decree of 17.09.2026 No. 1187.
 
 const YEAR = 2027;
 
 const MONTHS = [
   { name: 'Январь', short: 'Янв', days: 31,
-    types: ['h','e','e','h','h','h','h','h','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e'] },
+    types: ['h','h','h','h','h','h','h','h','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e'] },
   { name: 'Февраль', short: 'Фев', days: 28,
-    types: ['w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','p','e','h','h','w','w','w','e','e'] },
+    types: ['w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','p','e','e','h','w','w','w','e','e'] },
   { name: 'Март', short: 'Мар', days: 31,
     types: ['w','w','w','w','w','e','e','h','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w'] },
   { name: 'Апрель', short: 'Апр', days: 30,
     types: ['w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','p'] },
   { name: 'Май', short: 'Май', days: 31,
-    types: ['e','e','h','w','w','w','w','e','e','h','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w'] },
+    types: ['h','e','e','w','w','w','w','e','h','e','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w'] },
   { name: 'Июнь', short: 'Июн', days: 30,
-    types: ['w','w','w','w','e','e','w','w','w','w','p','e','e','h','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w'] },
+    types: ['w','w','w','w','e','e','w','w','w','w','p','h','e','e','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w'] },
   { name: 'Июль', short: 'Июл', days: 31,
     types: ['w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e'] },
   { name: 'Август', short: 'Авг', days: 31,
@@ -27,9 +31,9 @@ const MONTHS = [
   { name: 'Октябрь', short: 'Окт', days: 31,
     types: ['w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e'] },
   { name: 'Ноябрь', short: 'Ноя', days: 30,
-    types: ['w','w','p','h','h','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w'] },
+    types: ['w','w','p','h','e','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w'] },
   { name: 'Декабрь', short: 'Дек', days: 31,
-    types: ['w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','h'] },
+    types: ['w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','w','e','e','w','w','w','w','e'] },
 ];
 
 // Notable days: full name + category for tooltips and the detail panel.
@@ -110,7 +114,8 @@ function buildMonthGrid(month, monthIdx) {
     num.textContent = String(d);
     cell.appendChild(num);
 
-    if (special) {
+    // Transferred days get a dot: not a holiday date, but a special day.
+    if (special && type === 'e') {
       const dot = document.createElement('span');
       dot.className = 'cal__dot';
       dot.setAttribute('aria-hidden', 'true');

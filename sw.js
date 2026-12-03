@@ -10,7 +10,7 @@
 // Bump VERSION on each deploy so old caches are cleaned up.
 
 const APP_PREFIX = 'cal2027_';
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE_NAME = APP_PREFIX + VERSION;
 
 // Relative URLs resolve against this script's location, so the same worker
