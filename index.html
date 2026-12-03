@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Производственный календарь на 2027 год — рабочие дни, праздники и переносы</title>
+  <meta name="description" content="Производственный календарь РФ на 2027 год: 247 рабочих и 118 выходных дней, нерабочие праздничные дни, переносы выходных по постановлению Правительства РФ от 17.09.2026 № 1187, норма рабочего времени.">
+  <meta name="theme-color" content="#1b1b18">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Производственный календарь на 2027 год">
+  <meta property="og:description" content="247 рабочих и 118 выходных дней, праздники и переносы выходных в 2027 году.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://example.github.io/2027cal/">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/calendar.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <p class="site-header__kicker">Производственный календарь · Российская Федерация</p>
+      <h1 class="site-header__title">Календарь <span class="site-header__year">2027</span></h1>
+      <p class="site-header__lead">
+        Рабочие дни, выходные, нерабочие праздники и переносы при пятидневной рабочей неделе.
+        Составлен по постановлению Правительства РФ от 17.09.2026 № 1187 «О переносе выходных дней в 2027 году».
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Overview -->
+    <section class="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" class="visually-hidden">Итоги года</h2>
+      <dl class="stats">
+        <div class="stat">
+          <dt class="stat__label">Рабочих дней</dt>
+          <dd class="stat__value">247</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__label">Выходных и праздничных</dt>
+          <dd class="stat__value">118</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__label">Нерабочих праздников</dt>
+          <dd class="stat__value">14</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__label">Норма, 40-часовая неделя</dt>
+          <dd class="stat__value">1 972 <span class="stat__unit">ч</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Calendar -->
+    <section class="calendar-section" aria-labelledby="calendar-title">
+      <div class="section-head">
+        <h2 id="calendar-title" class="section-head__title">Календарь по месяцам</h2>
+        <ul class="legend" aria-label="Обозначения дней">
+          <li class="legend__item"><span class="legend__swatch legend__swatch--work" aria-hidden="true"></span>Рабочий</li>
+          <li class="legend__item"><span class="legend__swatch legend__swatch--weekend" aria-hidden="true"></span>Выходной</li>
+          <li class="legend__item"><span class="legend__swatch legend__swatch--holiday" aria-hidden="true"></span>Праздник</li>
+          <li class="legend__item"><span class="legend__swatch legend__swatch--pre" aria-hidden="true"></span>Предпраздничный</li>
+        </ul>
+      </div>
+
+      <div id="calendar" class="calendar"></div>
+      <noscript>
+        <p class="noscript-note">
+          Для отображения календарной сетки включите JavaScript. Ниже — полный список праздников и переносов.
+        </p>
+      </noscript>
+
+      <div id="day-detail" class="day-detail" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- Rest periods -->
+    <section class="block" aria-labelledby="rest-title">
+      <h2 id="rest-title" class="block__title">Длинные выходные и периоды отдыха</h2>
+      <ul class="rest-list">
+        <li class="rest"><span class="rest__dates">31 дек 2026 — 10 янв 2027</span><span class="rest__name">Новогодние каникулы · 11 дней</span></li>
+        <li class="rest"><span class="rest__dates">21 — 23 февраля</span><span class="rest__name">День защитника Отечества</span></li>
+        <li class="rest"><span class="rest__dates">6 — 8 марта</span><span class="rest__name">Международный женский день</span></li>
+        <li class="rest"><span class="rest__dates">1 — 3 мая</span><span class="rest__name">Праздник Весны и Труда</span></li>
+        <li class="rest"><span class="rest__dates">8 — 10 мая</span><span class="rest__name">День Победы</span></li>
+        <li class="rest"><span class="rest__dates">12 — 14 июня</span><span class="rest__name">День России</span></li>
+        <li class="rest"><span class="rest__dates">4 — 7 ноября</span><span class="rest__name">День народного единства</span></li>
+        <li class="rest"><span class="rest__dates">31 декабря</span><span class="rest__name">Перенос с воскресенья 3 января</span></li>
+      </ul>
+    </section>
+
+    <!-- Holidays -->
+    <section class="block" aria-labelledby="holidays-title">
+      <h2 id="holidays-title" class="block__title">Нерабочие праздничные дни</h2>
+      <p class="block__note">Установлены статьёй 112 Трудового кодекса РФ.</p>
+      <ul class="holidays">
+        <li class="holiday"><span class="holiday__date">1–8 января</span><span class="holiday__name">Новогодние каникулы <small>(7 января — Рождество Христово)</small></span></li>
+        <li class="holiday"><span class="holiday__date">23 февраля</span><span class="holiday__name">День защитника Отечества</span></li>
+        <li class="holiday"><span class="holiday__date">8 марта</span><span class="holiday__name">Международный женский день</span></li>
+        <li class="holiday"><span class="holiday__date">1 мая</span><span class="holiday__name">Праздник Весны и Труда</span></li>
+        <li class="holiday"><span class="holiday__date">9 мая</span><span class="holiday__name">День Победы</span></li>
+        <li class="holiday"><span class="holiday__date">12 июня</span><span class="holiday__name">День России</span></li>
+        <li class="holiday"><span class="holiday__date">4 ноября</span><span class="holiday__name">День народного единства</span></li>
+      </ul>
+    </section>
+
+    <!-- Transfers -->
+    <section class="block" aria-labelledby="transfers-title">
+      <h2 id="transfers-title" class="block__title">Переносы выходных дней</h2>
+      <h3 class="block__sub">По постановлению Правительства РФ от 17.09.2026 № 1187</h3>
+      <ul class="transfers">
+        <li class="transfer"><span class="transfer__from">суббота, 2 января</span><span class="transfer__arrow" aria-hidden="true">→</span><span class="transfer__to">пятница, 5 ноября</span></li>
+        <li class="transfer"><span class="transfer__from">воскресенье, 3 января</span><span class="transfer__arrow" aria-hidden="true">→</span><span class="transfer__to">пятница, 31 декабря</span></li>
+        <li class="transfer"><span class="transfer__from">суббота, 20 февраля</span><span class="transfer__arrow" aria-hidden="true">→</span><span class="transfer__to">понедельник, 22 февраля</span></li>
+      </ul>
+      <h3 class="block__sub">По общему правилу (ч. 2 ст. 112 ТК РФ)</h3>
+      <p class="block__note">При совпадении праздника и выходного день переносится на следующий после праздничного рабочий день.</p>
+      <ul class="transfers">
+        <li class="transfer"><span class="transfer__from">суббота, 1 мая</span><span class="transfer__arrow" aria-hidden="true">→</span><span class="transfer__to">понедельник, 3 мая</span></li>
+        <li class="transfer"><span class="transfer__from">воскресенье, 9 мая</span><span class="transfer__arrow" aria-hidden="true">→</span><span class="transfer__to">понедельник, 10 мая</span></li>
+        <li class="transfer"><span class="transfer__from">суббота, 12 июня</span><span class="transfer__arrow" aria-hidden="true">→</span><span class="transfer__to">понедельник, 14 июня</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__src">
+        Источник: производственный календарь на 2027 год (КонсультантПлюс),
+        постановление Правительства РФ от 17.09.2026 № 1187, ст. 112 ТК РФ.
+      </p>
+      <p class="site-footer__note">
+        Календарь приведён при пятидневной рабочей неделе с выходными в субботу и воскресенье.
+        Продолжительность дня, предшествующего нерабочему праздничному дню, сокращается на один час (ч. 1 ст. 95 ТК РФ).
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
